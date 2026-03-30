@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kültür Biz - Demo Projesi
 
-## Getting Started
+Kültür Biz, Türkiye odaklı kültür ve keşif deneyimi sunan modern bir frontend demo projesidir.
+Proje; mekan keşfi, editoryal yazılar, katkı sunan profilleri ve gelecekteki CMS entegrasyonuna
+uygun ölçeklenebilir bir yapı hedefiyle hazırlanmıştır.
 
-First, run the development server:
+## Projede Neler Var?
+
+- Next.js App Router + TypeScript + Tailwind CSS mimarisi
+- Tamamen Türkçe içerik ve arayüz dili
+- Ana sayfa, keşfet, mekan detayı, yazılar, yazı detayı, hakkımızda, katkı sunanlar, iletişim
+- Reusable bileşenler:
+  - `SectionHeading`
+  - `PlaceCard`
+  - `BlogCard`
+  - `ContributorCard`
+  - `MapPlaceholder`
+  - `FilterBar`
+  - `CTASection`
+- `framer-motion` ile yumuşak geçişler ve kart hover animasyonları
+- `src/data` altında düzenli mock veri katmanı
+
+## Çalıştırma
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Tarayıcıda `http://localhost:3000` adresini açın.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mock Veri Nerede?
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Tüm demo verileri `src/data` klasöründedir:
 
-## Learn More
+- `src/data/places.ts`
+- `src/data/blog-posts.ts`
+- `src/data/contributors.ts`
+- `src/data/categories.ts`
+- `src/data/cities.ts`
 
-To learn more about Next.js, take a look at the following resources:
+Bu dosyalar ileride API/CMS bağlantısı için kolayca servis katmanına taşınabilir.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Gelecek CMS/Panel Entegrasyonu
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+En uygun entegrasyon noktaları:
 
-## Deploy on Vercel
+- Sayfalarda kullanılan veri çağrıları (`src/app/**/page.tsx`) API isteklerine çevrilebilir
+- `src/data` klasörü yerine `src/lib/api` altında CMS fetch fonksiyonları eklenebilir
+- Katkı sunan giriş sistemi ve içerik yönetimi için auth + admin panel rotaları eklenebilir
+- `MapPlaceholder` bileşeni Google Maps / Mapbox entegrasyonu ile gerçek haritaya çevrilebilir
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Netlify'a Yayınlama
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Projeyi bir Git reposuna gönderin (GitHub/GitLab/Bitbucket).
+2. Netlify panelinde **Add new site -> Import an existing project** seçin.
+3. Repo bağlantısını yapın ve aşağıdaki ayarları kullanın:
+   - Build command: `npm run build`
+   - Publish directory: `.next`
+4. Projede `netlify.toml` bulunduğu için Next.js plugin otomatik devreye girer.
+5. Deploy tamamlandıktan sonra Netlify size canlı URL verir.

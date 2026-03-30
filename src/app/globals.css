@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fcfaf6;
+  --foreground: #0f1a2f;
 }
 
 @theme inline {
@@ -12,15 +12,20 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+.btn-primary {
+  @apply rounded-full bg-[#0f1a2f] px-5 py-2.5 text-sm font-medium text-white transition hover:bg-[#1d2b4a];
+}
+
+.btn-ghost {
+  @apply rounded-full border border-[#d7d2c6] px-5 py-2.5 text-sm font-medium text-[#1f2937] transition hover:bg-[#f3efe7];
+}
+
+.input {
+  @apply w-full rounded-xl border border-[#e5e0d6] bg-white px-4 py-2.5 text-sm outline-none transition focus:border-[#a8977f];
 }

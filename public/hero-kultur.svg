@@ -1,0 +1,21 @@
+<svg width="1600" height="1100" viewBox="0 0 1600 1100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="1480" y2="1020" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0f1a2f"/>
+      <stop offset="0.45" stop-color="#1f355a"/>
+      <stop offset="1" stop-color="#4b637f"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="200" y1="620" x2="1470" y2="980" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#d8c7aa" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#b89f79" stop-opacity="0.74"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1100" fill="url(#bg)"/>
+  <ellipse cx="300" cy="210" rx="190" ry="90" fill="#fff" fill-opacity="0.08"/>
+  <ellipse cx="1260" cy="250" rx="250" ry="120" fill="#fff" fill-opacity="0.06"/>
+  <path d="M0 760C220 680 330 720 470 790C600 850 760 860 900 800C1060 730 1210 700 1600 790V1100H0V760Z" fill="url(#sand)"/>
+  <path d="M0 850C260 780 430 820 570 880C760 960 980 940 1160 870C1320 810 1440 820 1600 860V1100H0V850Z" fill="#c4ae8c" fill-opacity="0.48"/>
+  <rect x="160" y="560" width="210" height="150" rx="20" fill="#f6f0e4" fill-opacity="0.18" stroke="#efe5d1" stroke-opacity="0.55"/>
+  <rect x="1260" y="520" width="180" height="130" rx="20" fill="#f6f0e4" fill-opacity="0.16" stroke="#efe5d1" stroke-opacity="0.45"/>
+  <circle cx="1180" cy="560" r="22" fill="#e4d0a8" fill-opacity="0.75"/>
+</svg>
